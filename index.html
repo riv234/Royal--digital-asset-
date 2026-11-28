@@ -1,1 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
 
+<title>Royal Digital Assets | Wealth Management</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080808;
+    color: #fff;
+}
+
+:root {
+    --gold: #d6ad55;
+    --dark: #111;
+    --muted: #999;
+}
+
+header {
+    height: 75px;
+    background: #101010;
+    border-bottom: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+}
+
+.logo {
+    color: var(--gold);
+    font-size: 21px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    display: block;
+    color: white;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-top: 4px;
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 20px;
+    font-weight: bold;
+}
+
+.gold-btn {
+    background: var(--gold);
+    color: #000;
+}
+
+.outline-btn {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid var(--gold);
+}
+
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 35px 20px;
+}
+
+.hero {
+    padding: 65px 25px;
+    text-align: center;
+    background: linear-gradient(135deg,#17130b,#080808);
+    border: 1px solid #3c301a;
+    border-radius: 12px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    color: var(--gold);
+    margin-bottom: 18px;
+}
+
+.hero p {
+    color: #bbb;
+    line-height: 1.8;
+    max-width: 650px;
+    margin: auto;
+}
+
+.hero button {
+    margin-top: 25px;
+}
+
+.section-title {
+    color: var(--gold);
+    margin: 35px 0 20px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #141414;
+    border: 1px solid #292929;
+    border-radius: 10px;
+    padding: 23px;
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    color: var(--gold);
+    font-size: 26px;
+}
+
+.card p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.features {
+    margin-top: 20px;
+}
+
+.feature {
+    background: #141414;
+    border: 1px solid #292929;
+    padding: 25px;
+    border-radius: 9px;
+}
+
+.feature h3 {
+    color: var(--gold);
+    margin-bottom: 12px;
+}
+
+.feature p {
+    color: #aaa;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.auth {
+    display: none;
+    max-width: 430px;
+    margin: 45px auto;
+    padding: 30px;
+    background: #141414;
+    border: 1px solid #40351e;
+    border-radius: 12px;
+}
+
+.auth h2 {
+    color: var(--gold);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+input, select {
+    width: 100%;
+    padding: 14px;
+    margin: 9px 0;
+    background: #090909;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 5px;
+}
+
+.auth button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+.auth p {
+    text-align: center;
+    color: #aaa;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.auth a {
+    color: var(--gold);
+    cursor: pointer;
+}
+
+.dashboard {
+    display: none;
+}
+
+.sidebar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 25px 0;
+}
+
+.sidebar button {
+    background: #191919;
+    color: #ccc;
+    border: 1px solid #333;
+}
+
+.sidebar button.active {
+    background: var(--gold);
+    color: #000;
+}
+
+.panel {
+    display: none;
+}
+
+.panel.active {
+    display: block;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th,td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+    font-size: 13px;
+}
+
+th {
+    color: var(--gold);
+}
+
+footer {
+    text-align: center;
+    padding: 35px;
+    color: #777;
+    border-top: 1px solid #222;
+    margin-top: 60px;
+    font-size: 13px;
+}
+
+@media(max-width:600px) {
+    .hero h1 {
+        font-size: 27px;
+    }
+
+    header {
+        padding: 0 15px;
+    }
+
+    .logo {
+        font-size: 16px;
+    }
+
+    th,td {
+        padding: 10px 5px;
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        ROYAL DIGITAL ASSETS
+        <span>WEALTH MANAGEMENT</span>
+    </div>
+
+    <button class="gold-btn" onclick="showAuth('login')">
+        Client Login
+    </button>
+</header>
+
+<main class="container">
+
+<section id="home">
+
+    <div class="hero">
+        <h1>WELCOME TO ROYAL DIGITAL ASSETS</h1>
+
+        <p>
+            A modern digital asset management platform designed
+            to help clients monitor cryptocurrency portfolios,
+            review trading performance and manage investment
+            activity through a transparent dashboard.
+        </p>
+
+        <button class="gold-btn" onclick="showAuth('register')">
+            OPEN AN ACCOUNT
+        </button>
+
+        <button class="outline-btn" onclick="showAuth('login')">
+            CLIENT LOGIN
+        </button>
+    </div>
+
+    <h2 class="section-title">OUR SERVICES</h2>
+
+    <div class="grid features">
+
+        <div class="feature">
+            <h3>Digital Asset Management</h3>
+            <p>Portfolio monitoring and professional asset management tools.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Trading Performance</h3>
+            <p>Review trading activity, historical performance and portfolio reports.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Secure Client Dashboard</h3>
+            <p>Access account information and monitor investment activity.</p>
+        </div>
+
+        <div class="feature">
+            <h3>Transparent Transactions</h3>
+            <p>View deposit and withdrawal requests and transaction records.</p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="auth" id="register">
+
+    <h2>CREATE YOUR ACCOUNT</h2>
+
+    <input id="regName" placeholder="Full Name">
+
+    <input id="regEmail" type="email" placeholder="Email Address">
+
+    <input id="regPassword" type="password" placeholder="Create Password">
+
+    <button class="gold-btn" onclick="registerUser()">
+        CREATE ACCOUNT
+    </button>
+
+    <p>Already registered?
+        <a onclick="showAuth('login')">Login here</a>
+    </p>
+
+    <p><a onclick="showHome()">Back to Home</a></p>
+
+</section>
+
+
+<section class="auth" id="login">
+
+    <h2>CLIENT LOGIN</h2>
+
+    <input id="loginEmail" type="email" placeholder="Email Address">
+
+    <input id="loginPassword" type="password" placeholder="Password">
+
+    <button class="gold-btn" onclick="loginUser()">
+        LOGIN TO DASHBOARD
+    </button>
+
+    <p>New client?
+        <a onclick="showAuth('register')">Create account</a>
+    </p>
+
+    <p><a onclick="showHome()">Back to Home</a></p>
+
+</section>
+
+
+<section class="dashboard" id="dashboard">
+
+    <h2 class="section-title">CLIENT DASHBOARD</h2>
+
+    <p id="welcome" style="color:#aaa"></p>
+
+    <div class="grid" style="margin-top:25px">
+
+        <div class="card">
+            <h3>USD BALANCE</h3>
+            <h2 id="usdBalance">$0.00</h2>
+        </div>
+
+        <div class="card">
+            <h3>USDT BALANCE</h3>
+            <h2 id="usdtBalance">0.00 USDT</h2>
+        </div>
+
+        <div class="card">
+            <h3>TOTAL PROFIT / LOSS</h3>
+            <h2 id="profit">$0.00</h2>
+        </div>
+
+        <div class="card">
+            <h3>ACCOUNT STATUS</h3>
+            <h2 style="font-size:18px">DEMO ACCOUNT</h2>
+        </div>
+
+    </div>
+
+    <div class="sidebar">
+        <button class="active" onclick="openPanel('overview',this)">Overview</button>
+        <button onclick="openPanel('deposit',this)">Deposit</button>
+        <button onclick="openPanel('withdraw',this)">Withdraw</button>
+        <button onclick="openPanel('portfolio',this)">Portfolio</button>
+        <button onclick="openPanel('history',this)">Transactions</button>
+        <button onclick="logout()">Logout</button>
+    </div>
+
+
+    <div class="panel active" id="overview">
+
+        <div class="card">
+            <h2>Account Overview</h2>
+            <p>Your account activity and portfolio information will appear here.</p>
+            <p>All displayed balances and transactions in this prototype are simulated.</p>
+        </div>
+
+    </div>
+
+
+    <div class="panel" id="deposit">
+
+        <div class="card">
+
+            <h2>Deposit Request</h2>
+
+            <p>Submit a simulated deposit request for this demonstration.</p>
+
+            <input id="depositAmount" type="number" min="0.01" placeholder="Amount">
+
+            <select id="depositCurrency">
+                <option value="USD">USD</option>
+                <option value="USDT">USDT</option>
+            </select>
+
+            <button class="gold-btn" onclick="makeRequest('Deposit')">
+                SUBMIT REQUEST
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel" id="withdraw">
+
+        <div class="card">
+
+            <h2>Withdrawal Request</h2>
+
+            <p>Submit a simulated withdrawal request. No actual funds are transferred.</p>
+
+            <input id="withdrawAmount" type="number" min="0.01" placeholder="Amount">
+
+            <select id="withdrawCurrency">
+                <option value="USD">USD</option>
+                <option value="USDT">USDT</option>
+            </select>
+
+            <button class="gold-btn" onclick="makeRequest('Withdrawal')">
+                SUBMIT REQUEST
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel" id="portfolio">
+
+        <div class="card">
+
+            <h2>Investment Portfolio</h2>
+
+            <table>
+                <tr>
+                    <th>ASSET</th>
+                    <th>TYPE</th>
+                    <th>STATUS</th>
+                </tr>
+
+                <tr>
+                    <td>Bitcoin</td>
+                    <td>Cryptocurrency</td>
+                    <td>Demo</td>
+                </tr>
+
+                <tr>
+                    <td>Ethereum</td>
+                    <td>Cryptocurrency</td>
+                    <td>Demo</td>
+                </tr>
+
+                <tr>
+                    <td>USDT</td>
+                    <td>Stablecoin</td>
+                    <td>Demo</td>
+                </tr>
+            </table>
+
+        </div>
+
+    </div>
+
+
+    <div class="panel" id="history">
+
+        <div class="card">
+
+            <h2>Transaction History</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>TYPE</th>
+                        <th>AMOUNT</th>
+                        <th>CURRENCY</th>
+                        <th>STATUS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transactions">
+                    <tr>
+                        <td colspan="4">No transactions yet.</td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<footer>
+    ROYAL DIGITAL ASSETS © 2026
+    <br><br>
+    Digital asset management platform.
+    <br>
+    Demo prototype — no real funds are accepted or transferred.
+</footer>
+
+
+<script>
+
+function hideAll() {
+    document.getElementById("home").style.display = "none";
+    document.getElementById("register").style.display = "none";
+    document.getElementById("login").style.display = "none";
+    document.getElementById("dashboard").style.display = "none";
+}
+
+function showHome() {
+    hideAll();
+    document.getElementById("home").style.display = "block";
+}
+
+function showAuth(type) {
+    hideAll();
+    document.getElementById(type).style.display = "block";
+}
+
+function registerUser() {
+
+    const name = document.getElementById("regName").value.trim();
+    const email = document.getElementById("regEmail").value.trim().toLowerCase();
+    const password = document.getElementById("regPassword").value;
+
+    if (!name || !email || !password) {
+        alert("Please complete all fields.");
+        return;
+    }
+
+    if (password.length < 8) {
+        alert("Password must contain at least 8 characters.");
+        return;
+    }
+
+    const users = JSON.parse(localStorage.getItem("royalUsers") || "{}");
+
+    if (users[email]) {
+        alert("This email is already registered.");
+        return;
+    }
+
+    users[email] = {
+        name: name,
+        password: password,
+        usd: 0,
+        usdt: 0,
+        profit: 0,
+        transactions: []
+    };
+
+    localStorage.setItem("royalUsers", JSON.stringify(users));
+
+    alert("Demo account created successfully!");
+
+    showAuth("login");
+}
+
+function loginUser() {
+
+    const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+    const password = document.getElementById("loginPassword").value;
+
+    const users = JSON.parse(localStorage.getItem("royalUsers") || "{}");
+
+    if (!users[email] || users[email].password !== password) {
+        alert("Incorrect email or password.");
+        return;
+    }
+
+    sessionStorage.setItem("royalSession", email);
+
+    loadDashboard();
+}
+
+function loadDashboard() {
+
+    const email = sessionStorage.getItem("royalSession");
+
+    const users = JSON.parse(localStorage.getItem("royalUsers") || "{}");
+
+    if (!email || !users[email]) {
+        showHome();
+        return;
+    }
+
+    hideAll();
+
+    document.getElementById("dashboard").style.display = "block";
+
+    document.getElementById("welcome").textContent =
+        "Welcome, " + users[email].name;
+
+    document.getElementById("usdBalance").textContent =
+        "$" + Number(users[email].usd).toFixed(2);
+
+    document.getElementById("usdtBalance").textContent =
+        Number(users[email].usdt).toFixed(2) + " USDT";
+
+    document.getElementById("profit").textContent =
+        "$" + Number(users[email].profit).toFixed(2);
+
+    const transactions = users[email].transactions || [];
+
+    document.getElementById("transactions").innerHTML =
+        transactions.length
+        ? transactions.map(t => `
+            <tr>
+                <td>${t.type}</td>
+                <td>${t.amount}</td>
+                <td>${t.currency}</td>
+                <td>${t.status}</td>
+            </tr>
+        `).join("")
+        : '<tr><td colspan="4">No transactions yet.</td></tr>';
+
+}
+
+function makeRequest(type) {
+
+    const amount = Number(
+        document.getElementById(
+            type === "Deposit" ? "depositAmount" : "withdrawAmount"
+        ).value
+    );
+
+    const currency = document.getElementById(
+        type === "Deposit" ? "depositCurrency" : "withdrawCurrency"
+    ).value;
+
+    if (!Number.isFinite(amount) || amount <= 0) {
+        alert("Enter a valid amount.");
+        return;
+    }
+
+    const email = sessionStorage.getItem("royalSession");
+
+    const users = JSON.parse(localStorage.getItem("royalUsers") || "{}");
+
+    if (!email || !users[email]) return;
+
+    users[email].transactions.push({
+        type: type,
+        amount: amount.toFixed(2),
+        currency: currency,
+        status: "Pending Demo Request"
+    });
+
+    localStorage.setItem("royalUsers", JSON.stringify(users));
+
+    alert(type + " demo request submitted.");
+
+    loadDashboard();
+
+    openPanel("history");
+
+}
+
+function openPanel(id,button) {
+
+    document.querySelectorAll(".panel").forEach(p => {
+        p.classList.remove("active");
+    });
+
+    document.querySelectorAll(".sidebar button").forEach(b => {
+        b.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    if(button) button.classList.add("active");
+
+}
+
+function logout() {
+
+    sessionStorage.removeItem("royalSession");
+
+    showHome();
+
+}
+
+if (sessionStorage.getItem("royalSession")) {
+    loadDashboard();
+}
+
+</script>
+
+</body>
+</html>
